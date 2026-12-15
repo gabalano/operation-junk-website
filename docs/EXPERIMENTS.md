@@ -49,3 +49,6 @@ Use one entry per meaningful test or decision. The aim is not constant A/B testi
 - **Minimum evidence needed:** 20 completed jobs with the published guide live.
 - **Result:** Not yet measured.
 - **Decision:** Pending.
+
+### EXP-003 — Short callback request
+Planned on launch/customer-intake. Replaces the longer questionnaire for the first test. Hold EXP-002 until current fees and truck capacity are known. See WEB-006 for metrics and review threshold. Compare by traffic source and device. Tag the dispatch outcome, including unserviceable ZIP, access, crew capacity, price or no response.

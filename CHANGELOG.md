@@ -98,3 +98,6 @@ This is the business-readable record of material production changes. Code histor
 - **Required action:** Compare the current production website, Vercel deployment source, and repository main branch. Commit the real current source as a documented baseline before further design changes.
 - **Primary metric:** Production source matches the repository default branch.
 - **Review date:** Before the next production website release.
+
+## WEB-006 · 2026-12-15 · Preview branch only
+The old callback ended in a text draft. Shorten intake, defer the street address, separate online acceptance from SMS intent and simplify CSS delivery. Expect more reachable inquiries on desktop. Compare qualified requests per 100 sessions, duplicate rate, contact rate and booked job contribution after four weeks and 30 qualified inquiries, whichever comes later. No production outcome recorded.

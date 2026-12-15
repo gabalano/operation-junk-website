@@ -1,74 +1,13 @@
-# Operation Junk Website
+# Operation Junk
+Schaumburg and Northwest suburbs. This branch serves a static home, contact, privacy and terms site plus a Vercel Node endpoint. The git branch is the source, not the old local landing page or HighLevel HTML snippets.
 
-Static landing page for Operation Junk, a junk removal service focused on Schaumburg and the Chicago suburbs.
+## Preview
+Use Node 22 and run `node --test tests/*.js` at the project root. Serve the root with `python3 -m http.server 4173` for static mode. A static host returns 404 at /api/request and the form prepares an SMS. Use a Vercel preview for the online path. Tests use mock HTTP and a DOM harness, not a real browser or CRM.
 
-The site is built to get customers to call, text photos, or request a quote. It includes a bold hero, photo quote positioning, load size guide, services grid, quote placeholder, local advantage section, service area, FAQ, final CTA, and mobile sticky CTA.
-
-## Run Locally
-
-From this project folder:
-
-```bash
-python3 -m http.server 4173
-```
-
-Then open:
-
-```text
-http://127.0.0.1:4173/
-```
-
-## Deploy
-
-This is a plain static website, so it can deploy to Vercel, Netlify, Cloudflare Pages, or GitHub Pages.
-
-### Vercel
-
-1. Import this GitHub repository into Vercel.
-2. Use framework preset `Other`.
-3. Leave the build command blank.
-4. Leave the output directory blank, or use `/`.
-5. Deploy.
-
-### Netlify
-
-1. Connect this GitHub repository in Netlify.
-2. Leave the build command blank.
-3. Set publish directory to `/`.
-4. Deploy.
-
-### Cloudflare Pages
-
-1. Connect this GitHub repository in Cloudflare Pages.
-2. Use framework preset `None`.
-3. Leave the build command blank.
-4. Set output directory to `/`.
-5. Deploy.
-
-### GitHub Pages
-
-1. Open the repository settings.
-2. Go to Pages.
-3. Deploy from the default branch.
-4. Set the source folder to `/`.
-
-## CTA
-
-Main phone number: (872) 222-5502
-
-Links used by the site:
-
-- Call: `tel:+18722225502`
-- Text: `sms:+18722225502`
-
-## Brand Colors
-
-- Dark green: `#006400`
-- Yellow CTA: `#f8c542`
-
-## Files
-
-- `index.html` - site markup and content
-- `styles.css` - responsive styling and brand system
-- `assets/images/` - image assets
-- `assets/logos/` - logo assets
+## Intake setup
+1. In a test HighLevel workflow, create an inbound webhook. Store its private HTTPS URL only as OJ_LEAD_WEBHOOK in Vercel preview settings. Set OJ_INTAKE=on and redeploy. Leave production off until tested. No credentials in Git.
+2. Map firstName, phone (E.164), zip, items, window (Central), id, receivedAt and source. Match contacts on phone. Store each new request as an opportunity or note keyed by id. Check for recent duplicate jobs by phone and scope before assigning a second call. callbackRequested=true means a requested call only. smsOptIn=false must never enroll the contact in SMS or marketing. Do not overwrite existing preferences.
+3. Assign an owner, create a call task for the preferred window and notify the dispatcher internally. Escalate unclaimed leads to the backup before that window ends. Mark contacted, qualified, quoted, booked, completed or lost with reason. Keep work orders and customer data out of Git.
+4. A 2xx webhook response means accepted for processing only. Verify a controlled test reaches the correct contact, job notes and task. Check the failure path with intake disabled and a non-2xx endpoint. Configure platform rate limiting on POST /api/request before public launch. The built-in throttle is instance-local only. Monitor failed deliveries and workflow errors.
+5. Test desktop and mobile, call routing, inbound SMS and photo delivery on the verified business line, plus terms and privacy. Confirm rights to gallery images, domain ownership, service area, coverage, crew, disposal and rates. Once cleared, promote the tested revision with production-specific settings. Roll back with the prior deployment or disable OJ_INTAKE and redeploy to use manual mode.
+6. Events are pushed locally to dataLayer only. Connect approved analytics separately. call_click, text_click, request_start, text_prepared and request_unconfirmed are not leads. Count request_accepted separately from CRM-qualified jobs. Supported utm_source values are google, facebook, bing, nextdoor and referral. Never put customer details in URLs.
