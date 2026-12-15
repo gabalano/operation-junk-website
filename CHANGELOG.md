@@ -98,3 +98,6 @@ This is the business-readable record of material production changes. Code histor
 - **Required action:** Compare the current production website, Vercel deployment source, and repository main branch. Commit the real current source as a documented baseline before further design changes.
 - **Primary metric:** Production source matches the repository default branch.
 - **Review date:** Before the next production website release.
+
+## WEB-007 · 2026-12-15 · Preopening review
+Remove booking paths. Present planned services around Schaumburg, a cost guide and an informational contact page. Publish only the generated static output. Generate canonicals, robots, structured data and sitemap during the build. Measure indexing and local search traffic after release. Keep bookings closed until explicitly authorized.
